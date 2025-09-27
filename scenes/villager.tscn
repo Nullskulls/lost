@@ -1,0 +1,72 @@
+[gd_scene load_steps=11 format=3 uid="uid://bc3an8drfpvds"]
+
+[ext_resource type="Script" uid="uid://bh2rftlvwh44t" path="res://scenes/villager.gd" id="1_bjpa3"]
+[ext_resource type="Texture2D" uid="uid://2qibbv564464" path="res://assets/Cute_Fantasy_Free/Cute_Fantasy_Free/Player/Player.png" id="1_kufqh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bjpa3"]
+atlas = ExtResource("1_kufqh")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0lkk"]
+atlas = ExtResource("1_kufqh")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_37mdv"]
+atlas = ExtResource("1_kufqh")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6eh0s"]
+atlas = ExtResource("1_kufqh")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a0ief"]
+atlas = ExtResource("1_kufqh")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ha15j"]
+atlas = ExtResource("1_kufqh")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dchh6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bjpa3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0lkk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_37mdv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6eh0s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a0ief")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ha15j")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kufqh"]
+size = Vector2(11, 20)
+
+[node name="Villager" type="Node2D"]
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 8
+script = ExtResource("1_bjpa3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D"]
+position = Vector2(54, 2)
+sprite_frames = SubResource("SpriteFrames_dchh6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(53.5, 4)
+shape = SubResource("RectangleShape2D_kufqh")
